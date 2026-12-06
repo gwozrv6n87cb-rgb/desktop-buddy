@@ -1,0 +1,20 @@
+name: Build Windows app
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build native app
+        shell: powershell
+        run: .\scripts\build-native.ps1
+      - name: Upload Windows package
+        uses: actions/upload-artifact@v4
+        with:
+          name: Desktop-Buddy-Windows-x64
+          path: dist/Desktop-Buddy-Windows-x64.zip
